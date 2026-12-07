@@ -7,5 +7,8 @@ RUN docker-php-ext-install pdo_mysql \
 
 ENV TZ=Asia/Jakarta
 
+# Batas upload foto bukti (aplikasi mengizinkan 5 MB, default PHP cuma 2 MB)
+RUN printf "upload_max_filesize=6M\npost_max_size=8M\n" > /usr/local/etc/php/conf.d/uploads.ini
+
 COPY . /var/www/html/
 RUN chown -R www-data:www-data /var/www/html/uploads
