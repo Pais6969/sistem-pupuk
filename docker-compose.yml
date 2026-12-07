@@ -1,0 +1,29 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: db_pupuk_kecamatan
+      DB_USER: pupuk_user
+      DB_PASS: ${DB_PASS}
+    volumes:
+      - uploads_bukti:/var/www/html/uploads/bukti
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: db_pupuk_kecamatan
+      MYSQL_USER: pupuk_user
+      MYSQL_PASSWORD: ${DB_PASS}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS}
+    volumes:
+      - ./database/setup.sql:/docker-entrypoint-initdb.d/setup.sql:ro
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
+  uploads_bukti:

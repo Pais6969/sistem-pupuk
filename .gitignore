@@ -8,3 +8,6 @@ uploads/bukti/*
 Thumbs.db
 .vscode/
 *.log
+
+# konfigurasi rahasia (password database)
+.env

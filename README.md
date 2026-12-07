@@ -24,8 +24,15 @@ PHP 8.2 Native · MySQL/MariaDB (PDO) · Bootstrap 5 · Laragon
    `git clone https://github.com/Pais6969/sistem-pupuk.git`
 2. Jalankan Laragon (Apache + MySQL).
 3. Import `database/setup.sql` lewat phpMyAdmin / HeidiSQL.
-4. Sesuaikan koneksi database di `config/` bila perlu.
+4. Salin `.env.example` menjadi `.env`, lalu isi `DB_PASS` dengan password MySQL Laragon
+   (kosongkan jika tanpa password).
 5. Buka `http://localhost/sistem-pupuk`.
+
+### Alternatif: Docker
+
+1. Salin `.env.example` menjadi `.env`, lalu isi `DB_PASS` dan `DB_ROOT_PASS`.
+2. Jalankan `docker compose up -d --build`.
+3. Buka `http://localhost:8080` (database otomatis dibuat dari `database/setup.sql`).
 
 ## Dokumentasi
 
